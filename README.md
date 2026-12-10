@@ -18,6 +18,7 @@ You talk, the agents file. Every new session starts from the files, not from a b
 - [Updates from the template](#updates-from-the-template)
 - [Privacy](#privacy)
 - [Credits](#credits)
+- [License](#license)
 
 ## How it works
 
@@ -95,7 +96,8 @@ brain/
 ├── notes/
 │   ├── journal/           one file per day (YYYY-MM-DD.md)
 │   ├── ideas/             ideas not yet started
-│   └── todos/             loose todos
+│   ├── todos/             loose todos
+│   └── resources/         lasting knowledge outside projects
 ├── archives/              finished projects, read-only
 ├── .agents/skills/        the brain skills (single source)
 ├── .claude/               Claude Code: hooks, link to the skills
@@ -165,4 +167,8 @@ Your brain holds personal data.
 
 ## Credits
 
-The `cleanup`, `create-project` and `done` skills started from [Melvynx/ai-maxxing-skills](https://github.com/Melvynx/ai-maxxing-skills).
+Several skills (`cleanup`, `create-project`, `done`, `projects`, `skill-manager`, `connect-tool`, `grill-me`...) are adapted from ai-maxxing-skills by Melvyn Malherbe ([public copy](https://github.com/mcissedev/ai-maxxing-skills)), MIT.
+
+## License
+
+[MIT](LICENSE).

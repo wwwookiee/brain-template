@@ -14,7 +14,7 @@ Personal command center, run by agents. Everything is organised by **project**. 
 
 - `AGENTS.md`: this guide.
 - `projects/`: one folder per project, each with its `About.md`.
-- `notes/`: `journal/` (one file per day, `YYYY-MM-DD.md`), `ideas/` (ideas not yet started), `todos/` (loose todos not tied to a project).
+- `notes/`: `journal/` (one file per day, `YYYY-MM-DD.md`), `ideas/` (ideas not yet started), `todos/` (loose todos not tied to a project), `resources/` (lasting knowledge that belongs to no project: a tool sheet, a how-to, a reading summary, one file per topic).
 - `.agents/skills/`: the brain skills, only for this folder; `.claude/skills` is one link to it.
 - `archives/`: finished projects, read-only (created with the first archive).
 - Global rules (every folder, not only the brain): `~/.agents/AGENTS.md`, the single source; `~/.codex/AGENTS.md` links to it and `~/.claude/CLAUDE.md` imports it.
@@ -44,7 +44,7 @@ Status lifecycle: `active` while working, `paused` when parked, `done` when ship
 
 ## Hygiene
 
-- A todo for a project goes in its `Roadmap.md`. An idea not yet started goes in `notes/ideas/`, a loose todo in `notes/todos/`.
+- A todo for a project goes in its `Roadmap.md`. An idea not yet started goes in `notes/ideas/`, a loose todo in `notes/todos/`, knowledge worth keeping that belongs to no project in `notes/resources/<topic>.md` (add to an existing topic file before creating one). Knowledge about one project stays in that project.
 - A process to repeat later becomes a skill (with `skill-manager`), never a saved prompt: no `prompts/` folder.
 - One fact, one place. Update `About.md` or an existing file before creating a new one.
 - Every decision is written with its reason in the project's `About.md` (`## Decisions`), and so is every option that was rejected, so no agent redoes it. Read those lines before proposing a change.

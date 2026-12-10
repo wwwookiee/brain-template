@@ -262,7 +262,7 @@ def memories():
     old = []
     for f in files:
         r = rel(f)
-        if r.startswith("notes" + os.sep) and os.path.basename(f) != "AGENTS.md":
+        if r.startswith("notes" + os.sep) and not r.startswith(os.path.join("notes", "resources")) and os.path.basename(f) != "AGENTS.md":
             d = idle(f)
             if d >= 90:
                 old.append((d, r))

@@ -18,6 +18,7 @@ Tu parles, les agents rangent. Chaque nouvelle session repart des fichiers, pas 
 - [Mises à jour du template](#mises-à-jour-du-template)
 - [Confidentialité](#confidentialité)
 - [Crédits](#crédits)
+- [Licence](#licence)
 
 ## Comment ça marche
 
@@ -95,7 +96,8 @@ brain/
 ├── notes/
 │   ├── journal/           un fichier par jour (AAAA-MM-JJ.md)
 │   ├── ideas/             idées pas encore lancées
-│   └── todos/             todos en vrac
+│   ├── todos/             todos en vrac
+│   └── resources/         savoir durable hors projet
 ├── archives/              projets terminés, en lecture seule
 ├── .agents/skills/        les skills du brain (source unique)
 ├── .claude/               Claude Code : hooks, lien vers les skills
@@ -165,4 +167,8 @@ Ton brain contient des données personnelles.
 
 ## Crédits
 
-Les skills `cleanup`, `create-project` et `done` sont partis de [Melvynx/ai-maxxing-skills](https://github.com/Melvynx/ai-maxxing-skills).
+Plusieurs skills (`cleanup`, `create-project`, `done`, `projects`, `skill-manager`, `connect-tool`, `grill-me`...) sont adaptés d'ai-maxxing-skills de Melvyn Malherbe ([copie publique](https://github.com/mcissedev/ai-maxxing-skills)), sous licence MIT.
+
+## Licence
+
+[MIT](LICENSE).
