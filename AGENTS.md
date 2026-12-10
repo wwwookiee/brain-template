@@ -17,6 +17,7 @@ Personal command center, run by agents. Everything is organised by **project**. 
 - `notes/`: `journal/` (one file per day, `YYYY-MM-DD.md`), `ideas/` (ideas not yet started), `todos/` (loose todos not tied to a project).
 - `.agents/skills/`: the brain skills, only for this folder; `.claude/skills` is one link to it.
 - `archives/`: finished projects, read-only (created with the first archive).
+- Global rules (every folder, not only the brain): `~/.agents/AGENTS.md`, the single source; `~/.codex/AGENTS.md` links to it and `~/.claude/CLAUDE.md` imports it.
 - `.tmp/`: scratch, logs, screenshots, delete freely (created when needed, ignored by git).
 - Optional: open the brain as an Obsidian vault to read, search and tick roadmaps (`.obsidian/` is git-ignored).
 

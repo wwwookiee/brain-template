@@ -19,7 +19,7 @@ DAYS = int(sys.argv[sys.argv.index("--days") + 1]) if "--days" in sys.argv else 
 SKIP_DIRS = {".git", "node_modules", "__pycache__", ".venv", "archives", ".tmp", "downloads", ".obsidian"}
 ROOT_OK = {".git", ".gitignore", ".ignore", ".agents", ".claude", ".codex", ".obsidian", ".vscode", ".DS_Store",
            ".tmp", "AGENTS.md", "projects", "archives", "notes", "scripts"}
-GLOBAL_RULES = ["~/.claude/CLAUDE.md", "~/.agents/AGENTS.md", "~/.codex/AGENTS.md"]
+GLOBAL_RULES = ["~/.agents/AGENTS.md", "~/.codex/AGENTS.md", "~/.claude/CLAUDE.md"]
 GLOBAL_SKILLS = ["~/.agents/skills", "~/.claude/skills"]
 
 

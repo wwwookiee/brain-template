@@ -6,7 +6,7 @@ metadata:
   internal: true
 ---
 
-Turn an idea or a new piece of work into a project folder any future session can pick up from one file. The brain is the folder named in the `## Brain` section of `~/.claude/CLAUDE.md` (default `~/brain`). Talk to the user in their language, one short question at a time, with no jargon (never say "slug", "frontmatter" or "repo" to them). Write every file in English; only names (products, people, tools) stay as they wrote them.
+Turn an idea or a new piece of work into a project folder any future session can pick up from one file. The brain is the folder named in the `## Brain` section of `~/.agents/AGENTS.md` (default `~/brain`). Talk to the user in their language, one short question at a time, with no jargon (never say "slug", "frontmatter" or "repo" to them). Write every file in English; only names (products, people, tools) stay as they wrote them.
 
 1. **Read.** Read the brain `AGENTS.md` (its hubs and rules) and every `projects/**/About.md` title and status. When an existing project or hub already covers this work, say so in one line and propose to continue it or add a sub-project inside it rather than a new folder.
 2. **Interview.** Ask only what the argument and the conversation did not already answer, one question per message, each with an example or choices. Accept short answers and move on when they skip one.

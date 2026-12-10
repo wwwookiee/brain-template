@@ -6,7 +6,7 @@ metadata:
   internal: true
 ---
 
-Work with the projects of the user's brain, following the Projects and Hygiene sections of its `AGENTS.md`. The brain is the folder named in the `## Brain` section of `~/.claude/CLAUDE.md` (default `~/brain`). Talk to the user in their language, without jargon.
+Work with the projects of the user's brain, following the Projects and Hygiene sections of its `AGENTS.md`. The brain is the folder named in the `## Brain` section of `~/.agents/AGENTS.md` (default `~/brain`). Talk to the user in their language, without jargon.
 
 - `load <name>`: find the folder (search `projects/**/About.md` by folder name and title, ask in one line when two match), read `About.md` and `Roadmap.md` first, then only the files the task needs. Say in two lines where the project stands and the next step. Update `About.md` and `updated:` when something important changes.
 - `list [status]`: read the status of every `projects/**/About.md` and show name, status, updated and a one-line summary, grouped by hub. Flag projects not updated for 60 days or more, and point to `/cleanup` to tidy them.

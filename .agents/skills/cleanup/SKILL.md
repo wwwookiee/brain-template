@@ -5,7 +5,7 @@ metadata:
   internal: true
 ---
 
-Keep the brain small and true, so every session finds the right fact fast. The brain is the folder named in the `## Brain` section of `~/.claude/CLAUDE.md` (default `~/brain`): read its `AGENTS.md` first (layout, hubs, hygiene). Talk to the user in their language, without jargon. Everything happens in the chat: no page, no report file. Never move, merge, edit or trash anything before the user says yes, and never delete permanently: archive what has value, `trash` only scratch. Never read or change `archives/`.
+Keep the brain small and true, so every session finds the right fact fast. The brain is the folder named in the `## Brain` section of `~/.agents/AGENTS.md` (default `~/brain`): read its `AGENTS.md` first (layout, hubs, hygiene). Talk to the user in their language, without jargon. Everything happens in the chat: no page, no report file. Never move, merge, edit or trash anything before the user says yes, and never delete permanently: archive what has value, `trash` only scratch. Never read or change `archives/`.
 
 `/dream` consolidates recent evidence-backed knowledge; `/cleanup` owns structural changes, full audits and skill maintenance. `/cleanup` is the monthly audit of everything: every project, every memory file, every skill.
 
