@@ -53,6 +53,14 @@ and it tells you where things stand and what comes next.
 
 It writes what was decided, ticks what is finished and notes the next steps (that is `/done`). If you forget, it saves on its own about 20 minutes later.
 
+**6. On another computer.** Once your brain has its private copy on GitHub, open a session there and say:
+
+> Download my private brain from GitHub into a folder named `brain` in my home folder.
+
+Then, in a new session inside that folder:
+
+> Set up my brain on this computer.
+
 **Other things you can say:** "list my projects", "tidy up my brain" (`/cleanup`, once a month), "archive the bakery project", "explain this to me without changing anything" (`/think`).
 
 ## How it works
@@ -67,14 +75,14 @@ It writes what was decided, ticks what is finished and notes the next steps (tha
 
 - `AGENTS.md` is the guide every agent reads first: who you are, the layout, the rules. Claude Code and Codex both read it natively.
 - Each project has an `About.md` (what it is, where it stands, every decision with its reason) and an optional `Roadmap.md` (checkboxes).
-- At the end of a session, `/done` puts each new fact into the project it belongs to, writes the decisions with their reason, ticks the roadmap, adds a line to today's journal, then commits.
+- At the end of a session, `/done` puts each new fact into the project it belongs to, writes the decisions with their reason, ticks the roadmap, adds a line to today's journal, files loose ideas, todos and lasting knowledge in `notes/`, then commits.
 - If you forget `/done`, it runs on its own about 20 minutes after the conversation goes quiet.
 - Once a day, `dream` merges duplicates and fixes outdated facts. Once a month, `/cleanup` proposes what to archive, merge or update.
 
 ## Requirements
 
 - **Claude Code** and/or **Codex**.
-- **git**.
+- **git**. Missing? The agent installs it with `setup-github`.
 - **Node.js** v20+, for the automatic save (`/done` and `dream` running on their own). Missing? The agent installs it with `setup-node`.
 - **Python 3**, for the `/cleanup` scan. Missing? `/init-brain` offers to install it.
 - Optional: **GitHub CLI** (`gh`), for a private copy of your brain on GitHub. The agent installs it and signs you in with `setup-github`.
@@ -84,7 +92,6 @@ It writes what was decided, ticks what is finished and notes the next steps (tha
 ## Install (technical)
 
 The same steps as the [quick start](#quick-start), by hand.
-
 
 1. Clone it to `~/brain` (or anywhere; `/init-brain` records the path):
 
@@ -103,9 +110,13 @@ The same steps as the [quick start](#quick-start), by hand.
    - writes how agents should talk to you and how much they do alone (`## Output style`) in your global rules;
    - sets up your global rules in `~/.agents/AGENTS.md`, linked for Codex (`~/.codex/AGENTS.md`) and imported by Claude Code (`~/.claude/CLAUDE.md`);
    - turns this repository into a read-only `template` remote (pushing to it is disabled) and removes these READMEs and the license;
-   - commits, and offers to create a **private** GitHub copy.
+   - checks Node.js and Python 3, and offers to install what is missing;
+   - commits, and offers to create a **private** GitHub copy;
+   - ends with a check list of everything it set up.
 
 3. Codex only: trust the project hooks once with `/hooks`, so the automatic save runs.
+
+**On another computer:** clone your private brain (`gh repo clone brain ~/brain`), open your agent in it and say "set up my brain on this computer" (or `/init-brain`): no interview, it reinstalls the global rules, tools and GitHub sign-in.
 
 ## Daily use
 
@@ -154,7 +165,7 @@ The brain's own workflows:
 
 | Skill | What it does |
 |---|---|
-| `/init-brain` | First-time setup through an interview. Run it once. |
+| `/init-brain` | First-time setup through an interview; later, updates your profile or sets the brain up on a new computer |
 | `/create-project` | Interview, then a new project in the right area |
 | `projects` | Load, list or archive a project |
 | `/done` | Saves the session: facts, decisions with their reason, roadmap, journal, commit |

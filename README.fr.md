@@ -53,6 +53,14 @@ et il te dit où on en est et quelle est la prochaine étape.
 
 Il note ce qui a été décidé, coche ce qui est fait et prépare la suite (c'est `/done`). Si tu oublies, il enregistre tout seul environ 20 minutes plus tard.
 
+**6. Sur un autre ordinateur.** Une fois que ton brain a sa copie privée sur GitHub, ouvre une session sur l'autre ordinateur et dis :
+
+> Télécharge mon brain privé depuis GitHub dans un dossier `brain` de mon dossier personnel.
+
+Puis, dans une nouvelle session dans ce dossier :
+
+> Installe mon brain sur cet ordinateur.
+
 **Autres phrases utiles :** « liste mes projets », « range mon brain » (`/cleanup`, une fois par mois), « archive le projet boulangerie », « explique-moi sans rien modifier » (`/think`).
 
 ## Comment ça marche
@@ -67,14 +75,14 @@ Il note ce qui a été décidé, coche ce qui est fait et prépare la suite (c'e
 
 - `AGENTS.md` est le guide que chaque agent lit en premier : qui tu es, l'organisation, les règles. Claude Code et Codex le lisent tous les deux nativement.
 - Chaque projet a un `About.md` (ce que c'est, où il en est, chaque décision avec sa raison) et, si besoin, un `Roadmap.md` (cases à cocher).
-- En fin de session, `/done` range chaque nouveau fait dans le projet qu'il concerne, écrit les décisions avec leur raison, coche la roadmap, ajoute une ligne au journal du jour, puis fait un commit.
+- En fin de session, `/done` range chaque nouveau fait dans le projet qu'il concerne, écrit les décisions avec leur raison, coche la roadmap, ajoute une ligne au journal du jour, range les idées, todos et savoirs durables dans `notes/`, puis fait un commit.
 - Si tu oublies `/done`, il se lance tout seul environ 20 minutes après la fin de la conversation.
 - Chaque jour, `dream` fusionne les doublons et corrige les faits dépassés. Chaque mois, `/cleanup` propose quoi archiver, fusionner ou mettre à jour.
 
 ## Prérequis
 
 - **Claude Code** et/ou **Codex**.
-- **git**.
+- **git**. Absent ? L'agent l'installe avec `setup-github`.
 - **Node.js** v20+, pour la sauvegarde automatique (`/done` et `dream` lancés tout seuls). Absent ? L'agent l'installe avec `setup-node`.
 - **Python 3**, pour l'analyse de `/cleanup`. Absent ? `/init-brain` propose de l'installer.
 - Optionnel : **GitHub CLI** (`gh`), pour une copie privée de ton brain sur GitHub. L'agent l'installe et te connecte avec `setup-github`.
@@ -84,7 +92,6 @@ Il note ce qui a été décidé, coche ce qui est fait et prépare la suite (c'e
 ## Installation (technique)
 
 Les mêmes étapes que le [démarrage rapide](#démarrage-rapide), à la main.
-
 
 1. Clone-le dans `~/brain` (ou ailleurs : `/init-brain` enregistre le chemin) :
 
@@ -103,9 +110,13 @@ Les mêmes étapes que le [démarrage rapide](#démarrage-rapide), à la main.
    - écrit comment les agents doivent te parler et ce qu'ils font seuls (`## Output style`) dans tes règles globales ;
    - met en place tes règles globales dans `~/.agents/AGENTS.md`, reliées à Codex (`~/.codex/AGENTS.md`) et importées par Claude Code (`~/.claude/CLAUDE.md`) ;
    - transforme ce repo en remote `template` en lecture seule (le push y est désactivé) et supprime ces README et la licence ;
-   - fait un commit, et propose de créer une copie GitHub **privée**.
+   - vérifie Node.js et Python 3, et propose d'installer ce qui manque ;
+   - fait un commit, et propose de créer une copie GitHub **privée** ;
+   - termine par une checklist de tout ce qu'il a mis en place.
 
 3. Codex uniquement : approuve une fois les hooks du projet avec `/hooks`, pour que la sauvegarde automatique tourne.
+
+**Sur un autre ordinateur :** clone ton brain privé (`gh repo clone brain ~/brain`), ouvre ton agent dedans et dis « installe mon brain sur cet ordinateur » (ou `/init-brain`) : pas d'interrogatoire, il réinstalle les règles globales, les outils et la connexion GitHub.
 
 ## Au quotidien
 
@@ -154,7 +165,7 @@ Les workflows propres au brain :
 
 | Skill | Ce qu'il fait |
 |---|---|
-| `/init-brain` | Première configuration par interrogatoire. Une seule fois. |
+| `/init-brain` | Première configuration par interrogatoire ; ensuite, met à jour ton profil ou installe le brain sur un nouvel ordinateur |
 | `/create-project` | Interrogatoire, puis un nouveau projet dans le bon domaine |
 | `projects` | Charger, lister ou archiver un projet |
 | `/done` | Enregistre la session : faits, décisions avec leur raison, roadmap, journal, commit |
