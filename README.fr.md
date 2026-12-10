@@ -27,7 +27,7 @@ Pas de code, pas de commande à apprendre : tu demandes avec tes mots, l'agent f
 
 **1. Récupère le brain.** Ouvre une session dans ton dossier personnel et dis :
 
-> Télécharge https://github.com/wwwookiee/brain-template dans un dossier `brain` de mon dossier personnel. Si Git n'est pas installé, installe-le pour moi.
+> Télécharge https://github.com/wwwookiee/brain-template dans un dossier `brain` de mon dossier personnel.
 
 **2. Ouvre-le.** Lance une **nouvelle** session dans ce dossier `brain`. Les commandes du brain ne se chargent que depuis l'intérieur.
 
@@ -53,7 +53,13 @@ et il te dit où on en est et quelle est la prochaine étape.
 
 Il note ce qui a été décidé, coche ce qui est fait et prépare la suite (c'est `/done`). Si tu oublies, il enregistre tout seul environ 20 minutes plus tard.
 
-**6. Sur un autre ordinateur.** Une fois que ton brain a sa copie privée sur GitHub, ouvre une session sur l'autre ordinateur et dis :
+**6. Connecte tes outils.** Pour que tes agents puissent lire un outil que tu utilises tous les jours, dis :
+
+> Connecte mon Notion.
+
+Il installe l'application officielle en ligne de commande de l'outil, ou en écrit une petite sur son API, te demande la clé nécessaire (rangée hors du brain) et crée un skill pour que tous tes agents puissent s'en servir. Ça marche pour la plupart des outils avec une clé d'API : Notion, Stripe, Todoist, Airtable… Les comptes Google (Gmail, Agenda) demandent une connexion par le navigateur que ce kit ne couvre pas encore.
+
+**7. Sur un autre ordinateur.** Une fois que ton brain a sa copie privée sur GitHub, ouvre une session sur l'autre ordinateur et dis :
 
 > Télécharge mon brain privé depuis GitHub dans un dossier `brain` de mon dossier personnel.
 

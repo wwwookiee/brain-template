@@ -27,7 +27,7 @@ No code, no terminal commands to learn: you ask in plain words, the agent does t
 
 **1. Get the brain.** Open a session in your home folder and say:
 
-> Download https://github.com/wwwookiee/brain-template into a folder named `brain` in my home folder. If Git is missing, install it for me.
+> Download https://github.com/wwwookiee/brain-template into a folder named `brain` in my home folder.
 
 **2. Open it.** Start a **new** session in that `brain` folder. The brain's commands only load from inside it.
 
@@ -53,7 +53,13 @@ and it tells you where things stand and what comes next.
 
 It writes what was decided, ticks what is finished and notes the next steps (that is `/done`). If you forget, it saves on its own about 20 minutes later.
 
-**6. On another computer.** Once your brain has its private copy on GitHub, open a session there and say:
+**6. Connect your tools.** To let your agents read a tool you use every day, say:
+
+> Connect my Notion.
+
+It installs the tool's official command-line app, or writes a small one over its API, asks you for the key it needs (stored outside the brain) and creates a skill so every agent can use it. Works for most tools with an API key: Notion, Stripe, Todoist, Airtable... Google accounts (Gmail, Calendar) need a browser sign-in this kit does not cover yet.
+
+**7. On another computer.** Once your brain has its private copy on GitHub, open a session there and say:
 
 > Download my private brain from GitHub into a folder named `brain` in my home folder.
 
