@@ -49,6 +49,7 @@ Status lifecycle: `active` while working, `paused` when parked, `done` when ship
 - One fact, one place. Update `About.md` or an existing file before creating a new one.
 - Every decision is written with its reason in the project's `About.md` (`## Decisions`), and so is every option that was rejected, so no agent redoes it. Read those lines before proposing a change.
 - No per-step reports, status dumps or `final-v2.md` files. When a task is finished, fold the useful result into `About.md` and delete the rest.
+- Every skill that says "push" means the brain's own private copy only. Never push to the public template (`git remote -v` shows `brain-template` for push): do not push, and point the user to `/init-brain`.
 - Scratch, screenshots and logs go in `.tmp/` or the project `output/`, never at the root.
 - File names: `Title Case.md` or lowercase-with-dashes, `.md` for text.
 - Delete by moving to the trash, never permanently. Archive instead of deleting anything with value.
