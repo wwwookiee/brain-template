@@ -43,7 +43,7 @@ Status lifecycle: `active` while working, `paused` when parked, `done` when ship
 ## Hygiene
 
 - A todo for a project goes in its `Roadmap.md`. An idea not yet started goes in `notes/ideas/`, a loose todo in `notes/todos/`.
-- A process to repeat later becomes a skill, never a saved prompt: no `prompts/` folder.
+- A process to repeat later becomes a skill (with `skill-manager`), never a saved prompt: no `prompts/` folder.
 - One fact, one place. Update `About.md` or an existing file before creating a new one.
 - Every decision is written with its reason in the project's `About.md` (`## Decisions`), and so is every option that was rejected, so no agent redoes it. Read those lines before proposing a change.
 - No per-step reports, status dumps or `final-v2.md` files. When a task is finished, fold the useful result into `About.md` and delete the rest.
@@ -54,10 +54,16 @@ Status lifecycle: `active` while working, `paused` when parked, `done` when ship
 
 ## Skills
 
-The brain skills live in this folder: `.agents/skills/<name>/`, the single source (`.claude/skills` is a link to it, never real copies there). A skill only for the brain goes here too; one wanted in every folder goes in `~/.agents/skills/`.
+The brain skills live in this folder: `.agents/skills/<name>/`, the single source (`.claude/skills` is a link to it, never real copies there). A skill only for the brain goes here too; one wanted in every folder goes in `~/.agents/skills/`. Create or fix a skill with `skill-manager`.
 
 - `/create-project`: a short interview, then the project folder with its `About.md` and `Roadmap.md`. Use it for every new project.
 - `projects`: load, list or archive a project ("load project X").
 - `/done`: at the end of a work session, updates the project's `About.md` (with the reason behind each decision), `Roadmap.md` and today's journal, then commits the brain. When the user forgets, it runs on its own in the background about 20 minutes after the conversation goes quiet.
 - `dream`: consolidates recent knowledge, merges duplicate facts.
 - `/cleanup`: proposes what to archive, merge or move. Offer it when `projects/` holds projects untouched for 60 days.
+- `skill-manager`: install, update, create or fix a skill.
+- `connect-tool`: connect a tool (Notion, Stripe...) to every agent through its CLI or a small API CLI, then a skill.
+- `grill-me`: an interview in batches of questions to sharpen a plan or an idea before building.
+- `brainstorm`: deep iterative research on a topic, with parallel agents and a skeptical synthesis.
+- `show-me`: explain a topic with the smallest diagram or HTML page that makes the point.
+- `/think`: read-only answer, no edits and no next steps.
