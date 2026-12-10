@@ -18,6 +18,7 @@ Personal command center, run by agents. Everything is organised by **project**. 
 - `.agents/skills/`: the brain skills, only for this folder; `.claude/skills` is one link to it.
 - `archives/`: finished projects, read-only (created with the first archive).
 - Global rules (every folder, not only the brain): `~/.agents/AGENTS.md`, the single source; `~/.codex/AGENTS.md` links to it and `~/.claude/CLAUDE.md` imports it.
+- Template: `https://github.com/wwwookiee/brain-template` (branch `dev`), synced at `<commit>`. The generic skills and rules come from there; `/cleanup` brings in its updates.
 - `.tmp/`: scratch, logs, screenshots, delete freely (created when needed, ignored by git).
 - Optional: open the brain as an Obsidian vault to read, search and tick roadmaps (`.obsidian/` is git-ignored).
 
