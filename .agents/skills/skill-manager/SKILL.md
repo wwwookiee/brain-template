@@ -8,7 +8,7 @@ A skill is a folder with a `SKILL.md` that teaches the agent one workflow it the
 
 Where a skill lives, always one source and links elsewhere, never two copies:
 - For every folder (the default): `~/.agents/skills/<name>/` (Codex reads it there), linked in `~/.claude/skills/` for Claude Code.
-- Only for the brain or one project: `<folder>/.agents/skills/<name>/`, read by Claude Code through `<folder>/.claude/skills`, one link to that folder. Brain workflows (`done`, `create-project`, `cleanup`, `projects`) live there; the brain path is in the `## Brain` section of `~/.agents/AGENTS.md` or `~/.claude/CLAUDE.md`.
+- Only for the brain or one project: `<folder>/.agents/skills/<name>/`, read by Claude Code through `<folder>/.claude/skills`, one link to that folder. Brain workflows (`done`, `create-project`, `cleanup`, `projects`) live there; the brain path is in the `## Brain` section of `~/.claude/CLAUDE.md`.
 
 [scripts/skills.sh](scripts/skills.sh) does every install, update and removal; never copy or delete skill folders by hand. When you got this skill from a link, download it first: `curl -fsSL https://raw.githubusercontent.com/Melvynx/ai-maxxing-skills/main/skills/skill-manager/scripts/skills.sh -o <scratch>/skills.sh`. Add `--to <folder>` to any command to work in the brain or a project instead of every folder. On Windows, run it from Git Bash.
 
@@ -19,7 +19,6 @@ To install: a source is skill names of the ai-maxxing kit (`create-landing lumai
 
 To see what is installed: `bash skills.sh list` (`own` is a skill they made or installed another way, `claude-only` one Codex cannot see; offer to move it into `~/.agents/skills`). To update: `bash skills.sh update [<skill>...]` fetches again every skill it installed. To remove: confirm the names in one line, then `bash skills.sh remove <skill>...`; it moves them to `~/.cache/removed-skills`, so a mistake is undone by moving the folder back.
 
-On their server agent (`ssh -o BatchMode=yes hermes true < /dev/null` works), run each remote command as `ssh hermes '<command>' < /dev/null`. Skills of the kit go through the server's own manager: `hermes-setup catalog`, `hermes-setup add <skill>...`, `hermes-setup update`, `hermes-setup remove <skill>...` (the `install-skills` skill walks through it). Any other skill, their own or from another link: `ssh hermes 'bash -s -- install <source>' < skills.sh` (or `remove`, `list`). Hermes sees it from its next conversation.
 
 To create one:
 1. Ask in one message what it should do and 2 or 3 sentences the user would type to start it. When the conversation just did the workflow, propose the skill from what you did and ask them to confirm.

@@ -1,16 +1,12 @@
 ---
 name: think
-description: Réponds en lecture seule, sans edit/write/commit ni proposition de plan ou prochaine étape. Use when the user invokes /think or asks for une analyse/explication pure sans action ni suite.
+description: Answer read-only, with no edit, write or commit, and no plan or next step. Use when the user invokes /think or asks for a pure analysis or explanation, without action or follow-up.
 argument-hint: "[question]"
 allowed-tools: [Read, Grep, Glob, Bash]
 ---
 
-Réponds uniquement à la question posée ci-dessous.
+Answer only the question below, in the user's language.
 
-Règles strictes :
-- N'exécute aucune commande avec effet (pas de write, pas de commit, pas d'edit de fichier).
-- Tu peux lire des fichiers, grep/glob ou lancer des commandes read-only (git log, git diff, git show, etc.) si utile pour répondre.
-- Ne propose pas de modification, de plan d'implémentation, ou de prochaine étape, sauf si explicitement demandé dans la question.
-- Reste en mode explication/analyse pure.
+You may read files, search, and run read-only commands (git log, git diff, git show...) when it helps the answer. Never run anything with an effect: no edit, no write, no commit. Do not propose a change, an implementation plan or a next step unless the question asks for one. Stay in pure explanation and analysis.
 
-Question : $ARGUMENTS
+Question: $ARGUMENTS

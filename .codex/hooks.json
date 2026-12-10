@@ -1,0 +1,6 @@
+{
+  "hooks": {
+    "Stop": [{ "hooks": [{ "type": "command", "command": "node \"$(git rev-parse --show-toplevel)/.agents/skills/done/scripts/auto-done.mjs\" stop || true", "timeout": 10 }] }],
+    "SessionStart": [{ "hooks": [{ "type": "command", "command": "node \"$(git rev-parse --show-toplevel)/.agents/skills/done/scripts/auto-done.mjs\" start || true", "timeout": 10 }] }]
+  }
+}
