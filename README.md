@@ -35,7 +35,7 @@ No code, no terminal commands to learn: you ask in plain words, the agent does t
 
 > Set up my brain.
 
-The agent asks you about a dozen short questions, one at a time: who you are, what you work on, how it should talk to you, what it must never do without asking. Skip any you want. It then builds your folders, saves everything, and offers to keep a private copy on GitHub.
+The agent asks you about about fifteen short questions, one at a time: who you are, what you work on, how it should talk to you, what it must never do without asking. Skip any you want. It then builds your folders, saves everything, and offers to keep a private copy on GitHub.
 
 **4. Start a project.** Whenever something new comes up, say:
 
@@ -95,7 +95,7 @@ The same steps as the [quick start](#quick-start), by hand.
 
 2. Open your agent in the folder (`claude` or `codex`) and type `/init-brain`.
 
-   A short interview (one question at a time, skip what you want): your name and language, your work, where you live, your tech level, how much the agent should do alone, how it should talk to you, your main areas of life and work, your projects in progress, your tools, your goals, the one task you want off your plate this week, and what must never happen without your approval.
+   A short interview (one question at a time, skip what you want): your name and language, your work, where you live, your tech level, how much the agent should do alone, how it should talk to you, your main areas of life and work, your projects in progress, your tools, your goals, the one task you want off your plate this week, what must never happen without your approval, and whether you have a GitHub account (if not, it helps you create one and connects it).
 
    It then:
    - fills the `## Me` section of `AGENTS.md` and the list of areas;

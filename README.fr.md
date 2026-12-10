@@ -35,7 +35,7 @@ Pas de code, pas de commande à apprendre : tu demandes avec tes mots, l'agent f
 
 > Initialise mon brain.
 
-L'agent te pose une douzaine de questions courtes, une à la fois : qui tu es, sur quoi tu travailles, comment il doit te parler, ce qu'il ne doit jamais faire sans te demander. Tu peux en passer. Ensuite il crée tes dossiers, enregistre tout, et propose d'en garder une copie privée sur GitHub.
+L'agent te pose une quinzaine de questions courtes, une à la fois : qui tu es, sur quoi tu travailles, comment il doit te parler, ce qu'il ne doit jamais faire sans te demander. Tu peux en passer. Ensuite il crée tes dossiers, enregistre tout, et propose d'en garder une copie privée sur GitHub.
 
 **4. Crée un projet.** Dès qu'un nouveau sujet arrive, dis :
 
@@ -95,7 +95,7 @@ Les mêmes étapes que le [démarrage rapide](#démarrage-rapide), à la main.
 
 2. Ouvre ton agent dans le dossier (`claude` ou `codex`) et tape `/init-brain`.
 
-   Un court interrogatoire (une question à la fois, tu peux en passer) : ton prénom et ta langue, ton métier, où tu vis, ton niveau technique, ce que l'agent fait seul, comment il doit te parler, tes grands domaines de vie et de travail, tes projets en cours, tes outils, tes objectifs, la tâche dont tu veux te débarrasser cette semaine, et ce qui ne doit jamais se faire sans ton accord.
+   Un court interrogatoire (une question à la fois, tu peux en passer) : ton prénom et ta langue, ton métier, où tu vis, ton niveau technique, ce que l'agent fait seul, comment il doit te parler, tes grands domaines de vie et de travail, tes projets en cours, tes outils, tes objectifs, la tâche dont tu veux te débarrasser cette semaine, ce qui ne doit jamais se faire sans ton accord, et si tu as un compte GitHub (sinon il t'aide à en créer un et le connecte).
 
    Ensuite il :
    - remplit la section `## Me` d'`AGENTS.md` et la liste des domaines ;
