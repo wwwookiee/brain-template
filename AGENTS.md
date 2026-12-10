@@ -56,6 +56,7 @@ Status lifecycle: `active` while working, `paused` when parked, `done` when ship
 
 The brain skills live in this folder: `.agents/skills/<name>/`, the single source (`.claude/skills` is a link to it, never real copies there). A skill only for the brain goes here too; one wanted in every folder goes in `~/.agents/skills/`. Create or fix a skill with `skill-manager`.
 
+- `/init-brain`: first-time setup, an interview that fills `## Me`, the hubs and the first projects. Run it once on a blank brain.
 - `/create-project`: a short interview, then the project folder with its `About.md` and `Roadmap.md`. Use it for every new project.
 - `projects`: load, list or archive a project ("load project X").
 - `/done`: at the end of a work session, updates the project's `About.md` (with the reason behind each decision), `Roadmap.md` and today's journal, then commits the brain. When the user forgets, it runs on its own in the background about 20 minutes after the conversation goes quiet.
