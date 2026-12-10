@@ -76,7 +76,7 @@ Il note ce qui a été décidé, coche ce qui est fait et prépare la suite (c'e
 - **Claude Code** et/ou **Codex**.
 - **git**.
 - **Node.js** v20+, pour la sauvegarde automatique (`/done` et `dream` lancés tout seuls). Absent ? L'agent l'installe avec `setup-node`.
-- **Python 3**, pour l'analyse de `/cleanup`.
+- **Python 3**, pour l'analyse de `/cleanup`. Absent ? `/init-brain` propose de l'installer.
 - Optionnel : **GitHub CLI** (`gh`), pour une copie privée de ton brain sur GitHub. L'agent l'installe et te connecte avec `setup-github`.
 - Optionnel : **trash-cli** (`trash`) : les agents mettent les fichiers à la corbeille au lieu de les supprimer.
 - Optionnel : **Obsidian**, pour lire et chercher dans le brain comme dans un coffre.

@@ -76,7 +76,7 @@ It writes what was decided, ticks what is finished and notes the next steps (tha
 - **Claude Code** and/or **Codex**.
 - **git**.
 - **Node.js** v20+, for the automatic save (`/done` and `dream` running on their own). Missing? The agent installs it with `setup-node`.
-- **Python 3**, for the `/cleanup` scan.
+- **Python 3**, for the `/cleanup` scan. Missing? `/init-brain` offers to install it.
 - Optional: **GitHub CLI** (`gh`), for a private copy of your brain on GitHub. The agent installs it and signs you in with `setup-github`.
 - Optional: **trash-cli** (`trash`): agents move files to the trash instead of deleting them.
 - Optional: **Obsidian**, to read and search the brain as a vault.
