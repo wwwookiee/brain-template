@@ -8,9 +8,10 @@ Tu parles, les agents rangent. Chaque nouvelle session repart des fichiers, pas 
 
 ## Sommaire
 
+- [Démarrage rapide](#démarrage-rapide)
 - [Comment ça marche](#comment-ça-marche)
 - [Prérequis](#prérequis)
-- [Installation](#installation)
+- [Installation (technique)](#installation-technique)
 - [Au quotidien](#au-quotidien)
 - [Organisation des dossiers](#organisation-des-dossiers)
 - [Skills](#skills)
@@ -19,6 +20,40 @@ Tu parles, les agents rangent. Chaque nouvelle session repart des fichiers, pas 
 - [Confidentialité](#confidentialité)
 - [Crédits](#crédits)
 - [Licence](#licence)
+
+## Démarrage rapide
+
+Pas de code, pas de commande à apprendre : tu demandes avec tes mots, l'agent fait le reste. Il te faut seulement [Claude Code](https://claude.com/claude-code) (dans l'application Claude ou dans le terminal) ou [Codex](https://github.com/openai/codex).
+
+**1. Récupère le brain.** Ouvre une session dans ton dossier personnel et dis :
+
+> Télécharge https://github.com/wwwookiee/brain-template dans un dossier `brain` de mon dossier personnel. Si Git n'est pas installé, installe-le pour moi.
+
+**2. Ouvre-le.** Lance une **nouvelle** session dans ce dossier `brain`. Les commandes du brain ne se chargent que depuis l'intérieur.
+
+**3. Initialise-le (une seule fois).** Dis :
+
+> Initialise mon brain.
+
+L'agent te pose une douzaine de questions courtes, une à la fois : qui tu es, sur quoi tu travailles, comment il doit te parler, ce qu'il ne doit jamais faire sans te demander. Tu peux en passer. Ensuite il crée tes dossiers, enregistre tout, et propose d'en garder une copie privée sur GitHub.
+
+**4. Crée un projet.** Dès qu'un nouveau sujet arrive, dis :
+
+> Nouveau projet : un site pour ma boulangerie, je voudrais qu'il soit en ligne avant l'été.
+
+Il pose quelques questions, puis range le projet au bon endroit. La fois suivante, dis simplement :
+
+> Charge le projet du site de la boulangerie.
+
+et il te dit où on en est et quelle est la prochaine étape.
+
+**5. Enregistre à la fin.** Quand tu as fini pour aujourd'hui, dis :
+
+> On a fini, sauvegarde tout.
+
+Il note ce qui a été décidé, coche ce qui est fait et prépare la suite (c'est `/done`). Si tu oublies, il enregistre tout seul environ 20 minutes plus tard.
+
+**Autres phrases utiles :** « liste mes projets », « range mon brain » (`/cleanup`, une fois par mois), « archive le projet boulangerie », « explique-moi sans rien modifier » (`/think`).
 
 ## Comment ça marche
 
@@ -40,13 +75,16 @@ Tu parles, les agents rangent. Chaque nouvelle session repart des fichiers, pas 
 
 - **Claude Code** et/ou **Codex**.
 - **git**.
-- **Node.js**, pour la sauvegarde automatique (`/done` et `dream` lancés tout seuls).
+- **Node.js** v20+, pour la sauvegarde automatique (`/done` et `dream` lancés tout seuls). Absent ? L'agent l'installe avec `setup-node`.
 - **Python 3**, pour l'analyse de `/cleanup`.
-- Optionnel : **GitHub CLI** (`gh`), pour une copie privée de ton brain sur GitHub.
+- Optionnel : **GitHub CLI** (`gh`), pour une copie privée de ton brain sur GitHub. L'agent l'installe et te connecte avec `setup-github`.
 - Optionnel : **trash-cli** (`trash`) : les agents mettent les fichiers à la corbeille au lieu de les supprimer.
 - Optionnel : **Obsidian**, pour lire et chercher dans le brain comme dans un coffre.
 
-## Installation
+## Installation (technique)
+
+Les mêmes étapes que le [démarrage rapide](#démarrage-rapide), à la main.
+
 
 1. Clone-le dans `~/brain` (ou ailleurs : `/init-brain` enregistre le chemin) :
 
@@ -57,14 +95,14 @@ Tu parles, les agents rangent. Chaque nouvelle session repart des fichiers, pas 
 
 2. Ouvre ton agent dans le dossier (`claude` ou `codex`) et tape `/init-brain`.
 
-   Un court interrogatoire (une question à la fois, tu peux en passer) : ton prénom et ta langue, ton métier, où tu vis, ton niveau technique, ce que l'agent fait seul, comment il doit te parler, tes grands domaines de vie et de travail, tes projets en cours, tes outils, tes objectifs, et ce qui ne doit jamais se faire sans ton accord.
+   Un court interrogatoire (une question à la fois, tu peux en passer) : ton prénom et ta langue, ton métier, où tu vis, ton niveau technique, ce que l'agent fait seul, comment il doit te parler, tes grands domaines de vie et de travail, tes projets en cours, tes outils, tes objectifs, la tâche dont tu veux te débarrasser cette semaine, et ce qui ne doit jamais se faire sans ton accord.
 
    Ensuite il :
    - remplit la section `## Me` d'`AGENTS.md` et la liste des domaines ;
    - crée un dossier par domaine et par projet en cours, avec en tête d'une roadmap la tâche dont tu veux le plus te débarrasser ;
    - écrit comment les agents doivent te parler et ce qu'ils font seuls (`## Output style`) dans tes règles globales ;
    - met en place tes règles globales dans `~/.agents/AGENTS.md`, reliées à Codex (`~/.codex/AGENTS.md`) et importées par Claude Code (`~/.claude/CLAUDE.md`) ;
-   - transforme ce repo en remote `template` en lecture seule (le push y est désactivé) et supprime ces README ;
+   - transforme ce repo en remote `template` en lecture seule (le push y est désactivé) et supprime ces README et la licence ;
    - fait un commit, et propose de créer une copie GitHub **privée**.
 
 3. Codex uniquement : approuve une fois les hooks du projet avec `/hooks`, pour que la sauvegarde automatique tourne.

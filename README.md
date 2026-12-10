@@ -8,9 +8,10 @@ You talk, the agents file. Every new session starts from the files, not from a b
 
 ## Contents
 
+- [Quick start](#quick-start)
 - [How it works](#how-it-works)
 - [Requirements](#requirements)
-- [Install](#install)
+- [Install (technical)](#install-technical)
 - [Daily use](#daily-use)
 - [Folder layout](#folder-layout)
 - [Skills](#skills)
@@ -19,6 +20,40 @@ You talk, the agents file. Every new session starts from the files, not from a b
 - [Privacy](#privacy)
 - [Credits](#credits)
 - [License](#license)
+
+## Quick start
+
+No code, no terminal commands to learn: you ask in plain words, the agent does the rest. All you need is [Claude Code](https://claude.com/claude-code) (in the Claude desktop app or the terminal) or [Codex](https://github.com/openai/codex).
+
+**1. Get the brain.** Open a session in your home folder and say:
+
+> Download https://github.com/wwwookiee/brain-template into a folder named `brain` in my home folder. If Git is missing, install it for me.
+
+**2. Open it.** Start a **new** session in that `brain` folder. The brain's commands only load from inside it.
+
+**3. Set it up (once).** Say:
+
+> Set up my brain.
+
+The agent asks you about a dozen short questions, one at a time: who you are, what you work on, how it should talk to you, what it must never do without asking. Skip any you want. It then builds your folders, saves everything, and offers to keep a private copy on GitHub.
+
+**4. Start a project.** Whenever something new comes up, say:
+
+> New project: a website for my bakery, I'd like it online before summer.
+
+It asks a few questions, then files the project in the right place. Next time, just say:
+
+> Load my bakery website project.
+
+and it tells you where things stand and what comes next.
+
+**5. Save at the end.** When you are done for the day, say:
+
+> We're done, save everything.
+
+It writes what was decided, ticks what is finished and notes the next steps (that is `/done`). If you forget, it saves on its own about 20 minutes later.
+
+**Other things you can say:** "list my projects", "tidy up my brain" (`/cleanup`, once a month), "archive the bakery project", "explain this to me without changing anything" (`/think`).
 
 ## How it works
 
@@ -40,13 +75,16 @@ You talk, the agents file. Every new session starts from the files, not from a b
 
 - **Claude Code** and/or **Codex**.
 - **git**.
-- **Node.js**, for the automatic save (`/done` and `dream` running on their own).
+- **Node.js** v20+, for the automatic save (`/done` and `dream` running on their own). Missing? The agent installs it with `setup-node`.
 - **Python 3**, for the `/cleanup` scan.
-- Optional: **GitHub CLI** (`gh`), for a private copy of your brain on GitHub.
+- Optional: **GitHub CLI** (`gh`), for a private copy of your brain on GitHub. The agent installs it and signs you in with `setup-github`.
 - Optional: **trash-cli** (`trash`): agents move files to the trash instead of deleting them.
 - Optional: **Obsidian**, to read and search the brain as a vault.
 
-## Install
+## Install (technical)
+
+The same steps as the [quick start](#quick-start), by hand.
+
 
 1. Clone it to `~/brain` (or anywhere; `/init-brain` records the path):
 
@@ -57,14 +95,14 @@ You talk, the agents file. Every new session starts from the files, not from a b
 
 2. Open your agent in the folder (`claude` or `codex`) and type `/init-brain`.
 
-   A short interview (one question at a time, skip what you want): your name and language, your work, where you live, your tech level, how much the agent should do alone, how it should talk to you, your main areas of life and work, your projects in progress, your tools, your goals, and what must never happen without your approval.
+   A short interview (one question at a time, skip what you want): your name and language, your work, where you live, your tech level, how much the agent should do alone, how it should talk to you, your main areas of life and work, your projects in progress, your tools, your goals, the one task you want off your plate this week, and what must never happen without your approval.
 
    It then:
    - fills the `## Me` section of `AGENTS.md` and the list of areas;
    - creates one folder per area and per project in progress, with the task you most want off your plate at the top of a roadmap;
    - writes how agents should talk to you and how much they do alone (`## Output style`) in your global rules;
    - sets up your global rules in `~/.agents/AGENTS.md`, linked for Codex (`~/.codex/AGENTS.md`) and imported by Claude Code (`~/.claude/CLAUDE.md`);
-   - turns this repository into a read-only `template` remote (pushing to it is disabled) and removes these READMEs;
+   - turns this repository into a read-only `template` remote (pushing to it is disabled) and removes these READMEs and the license;
    - commits, and offers to create a **private** GitHub copy.
 
 3. Codex only: trust the project hooks once with `/hooks`, so the automatic save runs.
