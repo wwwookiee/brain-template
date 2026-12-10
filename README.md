@@ -35,7 +35,7 @@ No code, no terminal commands to learn: you ask in plain words, the agent does t
 
 > Set up my brain.
 
-The agent asks you about about fifteen short questions, one at a time: who you are, what you work on, how it should talk to you, what it must never do without asking. Skip any you want. It then builds your folders, saves everything, and offers to keep a private copy on GitHub.
+The agent asks you about fifteen short questions, one at a time: who you are, what you work on, how it should talk to you, what it must never do without asking. Skip any you want. It then builds your folders, saves everything, and offers to keep a private copy on GitHub.
 
 **4. Start a project.** Whenever something new comes up, say:
 
