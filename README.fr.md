@@ -57,11 +57,12 @@ Tu parles, les agents rangent. Chaque nouvelle session repart des fichiers, pas 
 
 2. Ouvre ton agent dans le dossier (`claude` ou `codex`) et tape `/init-brain`.
 
-   Un court interrogatoire (une question à la fois, tu peux en passer) : ton prénom et ta langue, ton métier, où tu vis, ton niveau technique, comment l'agent doit te parler, tes grands domaines de vie et de travail, tes projets en cours, tes outils, tes objectifs, et ce qui ne doit jamais se faire sans ton accord.
+   Un court interrogatoire (une question à la fois, tu peux en passer) : ton prénom et ta langue, ton métier, où tu vis, ton niveau technique, ce que l'agent fait seul, comment il doit te parler, tes grands domaines de vie et de travail, tes projets en cours, tes outils, tes objectifs, et ce qui ne doit jamais se faire sans ton accord.
 
    Ensuite il :
    - remplit la section `## Me` d'`AGENTS.md` et la liste des domaines ;
-   - crée un dossier par domaine et par projet en cours ;
+   - crée un dossier par domaine et par projet en cours, avec en tête d'une roadmap la tâche dont tu veux le plus te débarrasser ;
+   - écrit comment les agents doivent te parler et ce qu'ils font seuls (`## Output style`) dans tes règles globales ;
    - met en place tes règles globales dans `~/.agents/AGENTS.md`, reliées à Codex (`~/.codex/AGENTS.md`) et importées par Claude Code (`~/.claude/CLAUDE.md`) ;
    - transforme ce repo en remote `template` en lecture seule (le push y est désactivé) et supprime ces README ;
    - fait un commit, et propose de créer une copie GitHub **privée**.
@@ -130,6 +131,8 @@ Les outils généraux utiles dans le brain :
 | `brainstorm` | Recherche approfondie sur un sujet avec des agents en parallèle |
 | `show-me` | Explique avec le plus petit schéma ou la plus petite page HTML |
 | `/think` | Réponse en lecture seule : aucune modification, pas de suite proposée |
+| `setup-node` | Installe Node.js, nécessaire à la sauvegarde automatique |
+| `setup-github` | Installe Git et la CLI GitHub et te connecte, pour une copie privée |
 
 Les skills sont dans `.agents/skills/` (Codex les lit là) ; `.claude/skills` est un lien vers ce même dossier pour Claude Code.
 

@@ -17,7 +17,7 @@
 # installed by this script (rerun with --force only to replace it), 4 not found.
 set -u
 
-KIT=Melvynx/ai-maxxing-skills
+KIT=mcissedev/ai-maxxing-skills
 TRASH="$HOME/.cache/removed-skills"
 TMP="$(mktemp -d)"
 trap 'rm -rf "$TMP"' EXIT

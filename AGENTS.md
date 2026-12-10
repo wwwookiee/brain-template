@@ -64,6 +64,7 @@ The brain skills live in this folder: `.agents/skills/<name>/`, the single sourc
 - `projects`: load, list or archive a project ("load project X").
 - `/done`: at the end of a work session, updates the project's `About.md` (with the reason behind each decision), `Roadmap.md` and today's journal, then commits the brain. When the user forgets, it runs on its own in the background about 20 minutes after the conversation goes quiet.
 - `dream`: consolidates recent knowledge, merges duplicate facts.
+- `setup-node` / `setup-github`: install Node.js (needed by the automatic save) or Git and the GitHub CLI (for a private copy of the brain).
 - `/cleanup`: proposes what to archive, merge or move. Offer it when `projects/` holds projects untouched for 60 days.
 - `skill-manager`: install, update, create or fix a skill.
 - `connect-tool`: connect a tool (Notion, Stripe...) to every agent through its CLI or a small API CLI, then a skill.

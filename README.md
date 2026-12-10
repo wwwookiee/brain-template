@@ -57,11 +57,12 @@ You talk, the agents file. Every new session starts from the files, not from a b
 
 2. Open your agent in the folder (`claude` or `codex`) and type `/init-brain`.
 
-   A short interview (one question at a time, skip what you want): your name and language, your work, where you live, your tech level, how the agent should talk to you, your main areas of life and work, your projects in progress, your tools, your goals, and what must never happen without your approval.
+   A short interview (one question at a time, skip what you want): your name and language, your work, where you live, your tech level, how much the agent should do alone, how it should talk to you, your main areas of life and work, your projects in progress, your tools, your goals, and what must never happen without your approval.
 
    It then:
    - fills the `## Me` section of `AGENTS.md` and the list of areas;
-   - creates one folder per area and per project in progress;
+   - creates one folder per area and per project in progress, with the task you most want off your plate at the top of a roadmap;
+   - writes how agents should talk to you and how much they do alone (`## Output style`) in your global rules;
    - sets up your global rules in `~/.agents/AGENTS.md`, linked for Codex (`~/.codex/AGENTS.md`) and imported by Claude Code (`~/.claude/CLAUDE.md`);
    - turns this repository into a read-only `template` remote (pushing to it is disabled) and removes these READMEs;
    - commits, and offers to create a **private** GitHub copy.
@@ -130,6 +131,8 @@ General tools that help in the brain:
 | `brainstorm` | Deep research on a topic with parallel agents |
 | `show-me` | Explains with the smallest diagram or HTML page |
 | `/think` | Read-only answer: no edits, no next steps |
+| `setup-node` | Installs Node.js, needed by the automatic save |
+| `setup-github` | Installs Git and the GitHub CLI and signs you in, for a private copy |
 
 Skills live in `.agents/skills/` (Codex reads them there); `.claude/skills` is a link to the same folder for Claude Code.
 
