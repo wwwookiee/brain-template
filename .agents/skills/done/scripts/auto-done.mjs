@@ -432,7 +432,10 @@ function dirtyFiles(cwd) {
 
 function push(brain) {
   try {
-    if (git(brain, ["remote"])) git(brain, ["push", "-q"], 60_000);
+    const remotes = git(brain, ["remote", "-v"]);
+    // Never push a brain to the public template it was cloned from (before /init-brain, origin is still the template).
+    if (/brain-template\S*\s+\(push\)/.test(remotes)) return;
+    if (remotes) git(brain, ["push", "-q"], 60_000);
   } catch {}
 }
 
