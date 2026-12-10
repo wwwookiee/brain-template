@@ -1,0 +1,168 @@
+# brain-template
+
+[English](README.md) · **Français**
+
+Un « second cerveau » vierge, tenu par des agents IA. Un seul dossier contient tout ton travail, rangé par projet, et [Claude Code](https://claude.com/claude-code) et [Codex](https://github.com/openai/codex) le tiennent à jour pour toi : ils le lisent avant de travailler, et ils enregistrent ce qui a été décidé à la fin de chaque session.
+
+Tu parles, les agents rangent. Chaque nouvelle session repart des fichiers, pas d'une mémoire vide.
+
+## Sommaire
+
+- [Comment ça marche](#comment-ça-marche)
+- [Prérequis](#prérequis)
+- [Installation](#installation)
+- [Au quotidien](#au-quotidien)
+- [Organisation des dossiers](#organisation-des-dossiers)
+- [Skills](#skills)
+- [Sauvegarde automatique et dream](#sauvegarde-automatique-et-dream)
+- [Mises à jour du template](#mises-à-jour-du-template)
+- [Confidentialité](#confidentialité)
+- [Crédits](#crédits)
+
+## Comment ça marche
+
+```
+/init-brain ──► /create-project ──► travail ──► /done (à la main ou auto)
+ (une fois)           │                              │
+                      │                  dream (chaque jour, auto)
+                      │                              │
+             « charge le projet X » ◄── /cleanup (chaque mois) ──► archives/
+```
+
+- `AGENTS.md` est le guide que chaque agent lit en premier : qui tu es, l'organisation, les règles. Claude Code et Codex le lisent tous les deux nativement.
+- Chaque projet a un `About.md` (ce que c'est, où il en est, chaque décision avec sa raison) et, si besoin, un `Roadmap.md` (cases à cocher).
+- En fin de session, `/done` range chaque nouveau fait dans le projet qu'il concerne, écrit les décisions avec leur raison, coche la roadmap, ajoute une ligne au journal du jour, puis fait un commit.
+- Si tu oublies `/done`, il se lance tout seul environ 20 minutes après la fin de la conversation.
+- Chaque jour, `dream` fusionne les doublons et corrige les faits dépassés. Chaque mois, `/cleanup` propose quoi archiver, fusionner ou mettre à jour.
+
+## Prérequis
+
+- **Claude Code** et/ou **Codex**.
+- **git**.
+- **Node.js**, pour la sauvegarde automatique (`/done` et `dream` lancés tout seuls).
+- **Python 3**, pour l'analyse de `/cleanup`.
+- Optionnel : **GitHub CLI** (`gh`), pour une copie privée de ton brain sur GitHub.
+- Optionnel : **trash-cli** (`trash`) : les agents mettent les fichiers à la corbeille au lieu de les supprimer.
+- Optionnel : **Obsidian**, pour lire et chercher dans le brain comme dans un coffre.
+
+## Installation
+
+1. Clone-le dans `~/brain` (ou ailleurs : `/init-brain` enregistre le chemin) :
+
+   ```bash
+   git clone https://github.com/wwwookiee/brain-template.git ~/brain
+   cd ~/brain
+   ```
+
+2. Ouvre ton agent dans le dossier (`claude` ou `codex`) et tape `/init-brain`.
+
+   Un court interrogatoire (une question à la fois, tu peux en passer) : ton prénom et ta langue, ton métier, où tu vis, ton niveau technique, comment l'agent doit te parler, tes grands domaines de vie et de travail, tes projets en cours, tes outils, tes objectifs, et ce qui ne doit jamais se faire sans ton accord.
+
+   Ensuite il :
+   - remplit la section `## Me` d'`AGENTS.md` et la liste des domaines ;
+   - crée un dossier par domaine et par projet en cours ;
+   - met en place tes règles globales dans `~/.agents/AGENTS.md`, reliées à Codex (`~/.codex/AGENTS.md`) et importées par Claude Code (`~/.claude/CLAUDE.md`) ;
+   - transforme ce repo en remote `template` en lecture seule (le push y est désactivé) et supprime ces README ;
+   - fait un commit, et propose de créer une copie GitHub **privée**.
+
+3. Codex uniquement : approuve une fois les hooks du projet avec `/hooks`, pour que la sauvegarde automatique tourne.
+
+## Au quotidien
+
+| Tu dis | Ce qui se passe |
+|---|---|
+| `/create-project` ou « nouveau projet pour X » | 5 questions courtes, puis le dossier du projet avec `About.md` et `Roadmap.md` |
+| « charge le projet X » | Lit le projet, te dit où il en est et la prochaine étape |
+| « liste mes projets » | Tous les projets avec leur statut, les oubliés signalés |
+| `/done` ou « on a fini » | Enregistre la session dans les bons projets et fait un commit |
+| `/cleanup` | Audit mensuel : archiver, fusionner, corriger, mettre à jour depuis le template |
+| « archive X » | Résume le résultat dans `About.md` et déplace le projet dans `archives/` |
+
+## Organisation des dossiers
+
+```
+brain/
+├── AGENTS.md              le guide que chaque agent lit en premier
+├── projects/
+│   └── <domaine>/         un dossier par domaine (business, perso...)
+│       ├── About.md
+│       └── <projet>/
+│           ├── About.md   statut, description, état actuel, décisions
+│           ├── Roadmap.md cases à cocher, seulement s'il reste des tâches
+│           ├── files/     notes texte
+│           ├── assets/    fichiers reçus
+│           └── output/    livrables
+├── notes/
+│   ├── journal/           un fichier par jour (AAAA-MM-JJ.md)
+│   ├── ideas/             idées pas encore lancées
+│   └── todos/             todos en vrac
+├── archives/              projets terminés, en lecture seule
+├── .agents/skills/        les skills du brain (source unique)
+├── .claude/               Claude Code : hooks, lien vers les skills
+├── .codex/                Codex : hooks
+└── .tmp/                  brouillons, ignoré par git
+```
+
+Les dossiers sont créés avec leur premier fichier, jamais vides. Rien d'autre à la racine.
+
+## Skills
+
+Les workflows propres au brain :
+
+| Skill | Ce qu'il fait |
+|---|---|
+| `/init-brain` | Première configuration par interrogatoire. Une seule fois. |
+| `/create-project` | Interrogatoire, puis un nouveau projet dans le bon domaine |
+| `projects` | Charger, lister ou archiver un projet |
+| `/done` | Enregistre la session : faits, décisions avec leur raison, roadmap, journal, commit |
+| `dream` | Consolidation quotidienne : fusionne les doublons, corrige les faits dépassés (auto) |
+| `/cleanup` | Audit mensuel des projets, notes, skills et mises à jour du template |
+
+Les outils généraux utiles dans le brain :
+
+| Skill | Ce qu'il fait |
+|---|---|
+| `skill-manager` | Installer, créer, corriger ou supprimer un skill |
+| `connect-tool` | Brancher un outil (Notion, Stripe...) à tous les agents via une CLI |
+| `grill-me` | Des séries de questions pour affiner un plan avant de construire |
+| `brainstorm` | Recherche approfondie sur un sujet avec des agents en parallèle |
+| `show-me` | Explique avec le plus petit schéma ou la plus petite page HTML |
+| `/think` | Réponse en lecture seule : aucune modification, pas de suite proposée |
+
+Les skills sont dans `.agents/skills/` (Codex les lit là) ; `.claude/skills` est un lien vers ce même dossier pour Claude Code.
+
+## Sauvegarde automatique et dream
+
+Les hooks de `.claude/settings.json` et `.codex/hooks.json` lancent `.agents/skills/done/scripts/auto-done.mjs` au début et à la fin de chaque session.
+
+- **`/done` automatique** : une conversation d'au moins 2 messages, silencieuse depuis 20 minutes sans `/done`, est enregistrée par un agent en arrière-plan. Il ne pose aucune question et modifie seulement les fichiers ; le script ne commit que les fichiers qu'il a changés, donc tes propres modifications non enregistrées restent hors du commit.
+- **Dream** : au plus une fois par jour, après au moins 5 sauvegardes, un agent en arrière-plan range le brain dans une copie séparée. Le script vérifie le résultat et l'applique en un seul commit.
+- Un échec est retenté (3 tentatives au total) ; quand un agent atteint sa limite d'usage, l'autre prend le relais.
+
+```bash
+node .agents/skills/done/scripts/auto-done.mjs status       # ce qu'il a fait et fait en ce moment
+node .agents/skills/done/scripts/auto-done.mjs undo-dream   # annuler le dernier dream
+node .agents/skills/done/scripts/auto-done.mjs schedule     # passage toutes les heures, pour les outils sans hooks
+```
+
+## Mises à jour du template
+
+Ce template continue d'évoluer. Ton brain le suit sans perdre ton contenu :
+
+- `AGENTS.md` a une ligne `Template:` avec ce repo et le dernier commit synchronisé.
+- `/cleanup` récupère le remote `template` et liste ce qui a changé dans les skills, les hooks et les règles génériques.
+- Un fichier que tu n'as jamais modifié est mis à jour tel quel ; un fichier que tu as modifié est fusionné en gardant tes lignes ; ta section `## Me`, tes domaines et tes projets ne sont jamais touchés.
+- Rien n'est appliqué sans ton accord.
+
+## Confidentialité
+
+Ton brain contient des données personnelles.
+
+- Garde sa copie GitHub **privée**.
+- Ne le pousse jamais vers ce template public. `/init-brain` y désactive le push, et la sauvegarde automatique refuse de pousser tant que le template est encore un remote de push.
+- Rien ne quitte ta machine (email, message, publication, paiement, déploiement) sans ton accord : cette règle est écrite dans `AGENTS.md`.
+- Pas de secrets dans le brain : les clés vont dans des fichiers `.env*`, ignorés par git.
+
+## Crédits
+
+Les skills `cleanup`, `create-project` et `done` sont partis de [Melvynx/ai-maxxing-skills](https://github.com/Melvynx/ai-maxxing-skills).
