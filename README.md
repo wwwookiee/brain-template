@@ -116,6 +116,8 @@ The same steps as the [quick start](#quick-start), by hand.
 | "list my projects" | Every project with its status, the forgotten ones flagged |
 | `/done` or "we're done" | Saves the session into the right projects and commits |
 | `/cleanup` | Monthly audit: archive, merge, fix, update from the template |
+| "set up my brain on this computer" | After cloning your private brain on a new computer: reinstalls the global rules, tools and GitHub sign-in, no interview |
+| "update my profile" | Asks only about what changed in your situation or preferences |
 | "archive X" | Folds the outcome into `About.md` and moves the project to `archives/` |
 
 ## Folder layout

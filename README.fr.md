@@ -116,6 +116,8 @@ Les mêmes étapes que le [démarrage rapide](#démarrage-rapide), à la main.
 | « liste mes projets » | Tous les projets avec leur statut, les oubliés signalés |
 | `/done` ou « on a fini » | Enregistre la session dans les bons projets et fait un commit |
 | `/cleanup` | Audit mensuel : archiver, fusionner, corriger, mettre à jour depuis le template |
+| « installe mon brain sur cet ordinateur » | Après avoir cloné ton brain privé sur un nouvel ordinateur : réinstalle les règles globales, les outils et la connexion GitHub, sans interrogatoire |
+| « mets à jour mon profil » | Ne repose que les questions sur ce qui a changé |
 | « archive X » | Résume le résultat dans `About.md` et déplace le projet dans `archives/` |
 
 ## Organisation des dossiers
