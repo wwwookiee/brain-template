@@ -18,7 +18,7 @@ Personal command center, run by agents. Everything is organised by **project**. 
 - `.agents/skills/`: the brain skills, only for this folder; `.claude/skills` is one link to it.
 - `archives/`: finished projects, read-only (created with the first archive).
 - Global rules (every folder, not only the brain): `~/.agents/AGENTS.md`, the single source; `~/.codex/AGENTS.md` links to it and `~/.claude/CLAUDE.md` imports it.
-- Template: `https://github.com/wwwookiee/brain-template` (branch `dev`), synced at `<commit>`. The generic skills and rules come from there; `/cleanup` brings in its updates.
+- Template: `https://github.com/wwwookiee/brain-template` (branch `dev`), synced at `<commit>`. The generic skills and rules come from there; `/update-brain` brings in its updates (a session start says when there are some, and `/cleanup` checks them monthly).
 - `.tmp/`: scratch, logs, screenshots, delete freely (created when needed, ignored by git).
 - Optional: open the brain as an Obsidian vault to read, search and tick roadmaps (`.obsidian/` is git-ignored).
 
@@ -66,6 +66,7 @@ The brain skills live in this folder: `.agents/skills/<name>/`, the single sourc
 - `dream`: consolidates recent knowledge, merges duplicate facts.
 - `setup-node` / `setup-github`: install Node.js (needed by the automatic save) or Git and the GitHub CLI (for a private copy of the brain).
 - `/cleanup`: proposes what to archive, merge or move. Offer it when `projects/` holds projects untouched for 60 days.
+- `/update-brain`: brings in the template's new skills, hooks and generic rules, keeping the user's own changes, after their yes. Offer it when a session start says template updates are available.
 - `skill-manager`: install, update, create or fix a skill.
 - `connect-tool`: connect a tool (Notion, Stripe...) to every agent through its CLI or a small API CLI, then a skill.
 - `grill-me`: an interview in batches of questions to sharpen a plan or an idea before building.

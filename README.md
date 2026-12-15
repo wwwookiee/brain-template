@@ -133,6 +133,7 @@ The same steps as the [quick start](#quick-start), by hand.
 | "list my projects" | Every project with its status, the forgotten ones flagged |
 | `/done` or "we're done" | Saves the session into the right projects and commits |
 | `/cleanup` | Monthly audit: archive, merge, fix, update from the template |
+| `/update-brain` or "update my brain" | Brings in the template's new skills and rules, keeping your changes |
 | "set up my brain on this computer" | After cloning your private brain on a new computer: reinstalls the global rules, tools and GitHub sign-in, no interview |
 | "update my profile" | Asks only about what changed in your situation or preferences |
 | "archive X" | Folds the outcome into `About.md` and moves the project to `archives/` |
@@ -177,6 +178,7 @@ The brain's own workflows:
 | `/done` | Saves the session: facts, decisions with their reason, roadmap, journal, commit |
 | `dream` | Daily consolidation: merges duplicates, fixes outdated facts (automatic) |
 | `/cleanup` | Monthly audit of projects, notes, skills and template updates |
+| `/update-brain` | Brings in the template's updates, after your yes |
 
 General tools that help in the brain:
 
@@ -212,9 +214,10 @@ node .agents/skills/done/scripts/auto-done.mjs schedule     # hourly run, for to
 This template keeps improving. Your brain follows it without losing your own content:
 
 - `AGENTS.md` has a `Template:` line with this repository and the commit you last synced.
-- `/cleanup` fetches the `template` remote and lists what changed in the skills, hooks and generic rules.
+- Once a day, at the start of a session, the brain checks the template in the background; when there is something new, the agent tells you in one line.
+- `/update-brain` (or "update my brain") lists what changed in the skills, hooks and generic rules, then applies what you pick. `/cleanup` runs the same check once a month.
 - A file you never touched is updated as is; a file you changed is merged, keeping your lines; your `## Me` section, areas and projects are never touched.
-- Nothing is applied before you say yes.
+- Nothing is applied before you say yes, never automatically: an update changes skills and hooks that run on your machine, so you see them first.
 
 ## Privacy
 

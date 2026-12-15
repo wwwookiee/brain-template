@@ -21,6 +21,8 @@
 // Other modes: `status` (what the system is doing), `dream` (dream now, in the
 // background), `undo-dream` (takes the last dream back), `dream-notes` (writes what was
 // said since the last dream, for a manual /dream), `schedule` / `unschedule`.
+// At session start it also tells the agent when the template the brain came from has
+// new commits (see templateNotice), so the user hears of /update-brain.
 
 import { spawn, execFileSync } from "node:child_process";
 import fs from "node:fs";
@@ -43,6 +45,7 @@ const DREAM_EVERY_HOURS = 24;
 const DREAM_MIN_SAVES = 5; // `done` commits, or brain conversations, since the last dream
 const KEEP_DAYS = 7; // old logs and rejected dreams are deleted after this
 const HISTORY = 20; // last results kept for `status`
+const TEMPLATE_CHECK_HOURS = 24; // fetch the template, and repeat the same notice, at most this often
 
 const now = Date.now();
 const SCRIPT = fileURLToPath(import.meta.url);
@@ -105,6 +108,7 @@ function main() {
       discover(brain, state);
       sweep(brain, dir, state, input.session_id);
       tidy(dir);
+      if (mode === "start") templateNotice(brain, state);
     }
     writeState(statePath, state);
   } finally {
@@ -437,6 +441,48 @@ function push(brain) {
     if (/brain-template\S*\s+\(push\)/.test(remotes)) return;
     if (remotes) git(brain, ["push", "-q"], 60_000);
   } catch {}
+}
+
+// Session start: prints one line for the agent when the template (`Template:` line of
+// AGENTS.md, `template` remote) has commits the brain has not taken yet. The hook's
+// plain stdout becomes context in Claude Code and Codex. The fetch runs in the
+// background at most once every TEMPLATE_CHECK_HOURS, so this reads the result of the
+// previous one and never slows the start; the same news is repeated at most that often.
+// Never applies anything: the user runs /update-brain.
+function templateNotice(brain, state) {
+  const m = readText(path.join(brain, "AGENTS.md")).match(/^- Template: `[^`]+` \(branch `([^`]+)`\), synced at `([0-9a-f]{7,40})`/m);
+  if (!m) return;
+  const [, branch, synced] = m;
+  try {
+    git(brain, ["remote", "get-url", "template"]);
+  } catch {
+    return; // no remote yet (new machine): /update-brain adds it
+  }
+  if (now - (state.templateFetchedAt || 0) > TEMPLATE_CHECK_HOURS * 3_600_000) {
+    state.templateFetchedAt = now;
+    spawn("git", ["-C", brain, "fetch", "-q", "template", branch], {
+      detached: true,
+      stdio: "ignore",
+      windowsHide: true,
+      env: { ...process.env, GIT_TERMINAL_PROMPT: "0" }, // never wait for a password
+    }).unref();
+  }
+  let head, count, latest;
+  try {
+    head = git(brain, ["rev-parse", "--short", `template/${branch}`]);
+    count = Number(git(brain, ["rev-list", "--count", `${synced}..template/${branch}`]));
+    latest = git(brain, ["log", "-1", "--format=%s", `template/${branch}`]);
+  } catch {
+    return; // not fetched yet, or the synced commit is unknown
+  }
+  if (!count) return;
+  const last = state.templateNotice;
+  if (last?.head === head && now - last.at < TEMPLATE_CHECK_HOURS * 3_600_000) return;
+  state.templateNotice = { head, at: now };
+  console.log(
+    `Brain template: ${count} update${count > 1 ? "s" : ""} available since the last sync (latest: "${latest}"). ` +
+      "Tell the user in one line, in their language, and suggest /update-brain. Change nothing without their yes.",
+  );
 }
 
 // What the system is doing, in a few lines.

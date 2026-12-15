@@ -133,6 +133,7 @@ Les mêmes étapes que le [démarrage rapide](#démarrage-rapide), à la main.
 | « liste mes projets » | Tous les projets avec leur statut, les oubliés signalés |
 | `/done` ou « on a fini » | Enregistre la session dans les bons projets et fait un commit |
 | `/cleanup` | Audit mensuel : archiver, fusionner, corriger, mettre à jour depuis le template |
+| `/update-brain` ou « mets à jour mon brain » | Récupère les nouveaux skills et règles du template, en gardant tes modifications |
 | « installe mon brain sur cet ordinateur » | Après avoir cloné ton brain privé sur un nouvel ordinateur : réinstalle les règles globales, les outils et la connexion GitHub, sans interrogatoire |
 | « mets à jour mon profil » | Ne repose que les questions sur ce qui a changé |
 | « archive X » | Résume le résultat dans `About.md` et déplace le projet dans `archives/` |
@@ -177,6 +178,7 @@ Les workflows propres au brain :
 | `/done` | Enregistre la session : faits, décisions avec leur raison, roadmap, journal, commit |
 | `dream` | Consolidation quotidienne : fusionne les doublons, corrige les faits dépassés (auto) |
 | `/cleanup` | Audit mensuel des projets, notes, skills et mises à jour du template |
+| `/update-brain` | Applique les mises à jour du template, après ton accord |
 
 Les outils généraux utiles dans le brain :
 
@@ -212,9 +214,10 @@ node .agents/skills/done/scripts/auto-done.mjs schedule     # passage toutes les
 Ce template continue d'évoluer. Ton brain le suit sans perdre ton contenu :
 
 - `AGENTS.md` a une ligne `Template:` avec ce repo et le dernier commit synchronisé.
-- `/cleanup` récupère le remote `template` et liste ce qui a changé dans les skills, les hooks et les règles génériques.
+- Une fois par jour, au début d'une session, le brain vérifie le template en arrière-plan ; s'il y a du nouveau, l'agent te le dit en une ligne.
+- `/update-brain` (ou « mets à jour mon brain ») liste ce qui a changé dans les skills, les hooks et les règles génériques, puis applique ce que tu choisis. `/cleanup` fait la même vérification une fois par mois.
 - Un fichier que tu n'as jamais modifié est mis à jour tel quel ; un fichier que tu as modifié est fusionné en gardant tes lignes ; ta section `## Me`, tes domaines et tes projets ne sont jamais touchés.
-- Rien n'est appliqué sans ton accord.
+- Rien n'est appliqué sans ton accord, jamais automatiquement : une mise à jour change des skills et des hooks qui tournent sur ta machine, tu les vois d'abord.
 
 ## Confidentialité
 
