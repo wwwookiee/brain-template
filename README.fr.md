@@ -114,7 +114,7 @@ Les mêmes étapes que le [démarrage rapide](#démarrage-rapide), à la main.
    - remplit la section `## Me` d'`AGENTS.md` et la liste des domaines ;
    - crée un dossier par domaine et par projet en cours, avec en tête d'une roadmap la tâche dont tu veux le plus te débarrasser ;
    - écrit comment les agents doivent te parler et ce qu'ils font seuls dans le brain (`## Brain rules` d'`AGENTS.md`) ; `/brain-done` y ajoute ensuite les règles que tu lui donnes ;
-   - met en place tes règles globales dans `~/.agents/AGENTS.md`, reliées à Codex (`~/.codex/AGENTS.md`) et importées par Claude Code (`~/.claude/CLAUDE.md`) ;
+   - inscrit le chemin du brain (`## Brain`) dans tes règles globales `~/.agents/AGENTS.md`, reliées à Codex (`~/.codex/AGENTS.md`) et importées par Claude Code (`~/.claude/CLAUDE.md`) ; il n'y écrit rien d'autre : le reste de ce fichier reste à toi ;
    - transforme ce repo en remote `template` en lecture seule (le push y est désactivé) et supprime ces README et la licence ;
    - vérifie Node.js et Python 3, et propose d'installer ce qui manque ;
    - fait un commit, et propose de créer une copie GitHub **privée** ;
@@ -122,7 +122,7 @@ Les mêmes étapes que le [démarrage rapide](#démarrage-rapide), à la main.
 
 3. Codex uniquement : approuve une fois les hooks du projet avec `/hooks`, pour que la sauvegarde automatique tourne.
 
-**Sur un autre ordinateur :** clone ton brain privé (`gh repo clone brain ~/brain`), ouvre ton agent dedans et dis « installe mon brain sur cet ordinateur » (ou `/brain-init`) : pas d'interrogatoire, il réinstalle les règles globales, les outils et la connexion GitHub.
+**Sur un autre ordinateur :** clone ton brain privé (`gh repo clone brain ~/brain`), ouvre ton agent dedans et dis « installe mon brain sur cet ordinateur » (ou `/brain-init`) : pas d'interrogatoire, il inscrit le brain dans les règles globales et réinstalle les outils et la connexion GitHub (tes règles arrivent avec le brain).
 
 ## Au quotidien
 
@@ -134,7 +134,7 @@ Les mêmes étapes que le [démarrage rapide](#démarrage-rapide), à la main.
 | `/brain-done` ou « on a fini » | Enregistre la session dans les bons projets et fait un commit |
 | `/brain-cleanup` | Audit mensuel : archiver, fusionner, corriger, mettre à jour depuis le template |
 | `/brain-update` ou « mets à jour mon brain » | Récupère les nouveaux skills et règles du template, en gardant tes modifications |
-| « installe mon brain sur cet ordinateur » | Après avoir cloné ton brain privé sur un nouvel ordinateur : réinstalle les règles globales, les outils et la connexion GitHub, sans interrogatoire |
+| « installe mon brain sur cet ordinateur » | Après avoir cloné ton brain privé sur un nouvel ordinateur : inscrit le brain dans les règles globales, réinstalle les outils et la connexion GitHub, sans interrogatoire |
 | « mets à jour mon profil » | Ne repose que les questions sur ce qui a changé |
 | « archive X » | Résume le résultat dans `About.md` et déplace le projet dans `archives/` |
 
@@ -186,14 +186,16 @@ Les outils généraux utiles dans le brain :
 |---|---|
 | `brain-skill-manager` | Installer, créer, corriger ou supprimer un skill |
 | `brain-connect-tool` | Brancher un outil (Notion, Stripe...) à tous les agents via une CLI |
-| `brain-grill-me` | Des séries de questions pour affiner un plan avant de construire |
-| `brain-brainstorm` | Recherche approfondie sur un sujet avec des agents en parallèle |
+| `brain-grill-me` | Des séries de questions, chacune avec une réponse recommandée, pour affiner un plan avant de construire ; finit par un résumé à valider |
+| `brain-brainstorm` | Recherche approfondie avec des agents en parallèle et une contre-enquête, qui finit par une recommandation, son niveau de confiance et le meilleur contre-argument |
 | `brain-show-me` | Explique avec le plus petit schéma ou la plus petite page HTML |
 | `/brain-think` | Réponse en lecture seule : aucune modification, pas de suite proposée |
 | `brain-setup-node` | Installe Node.js, nécessaire à la sauvegarde automatique |
 | `brain-setup-github` | Installe Git et la CLI GitHub et te connecte, pour une copie privée |
 
 Les skills sont dans `.agents/skills/` (Codex les lit là) ; `.claude/skills` est un lien vers ce même dossier pour Claude Code.
+
+Chaque skill s'appelle `brain-<nom>` : Claude Code charge un skill de ton dossier personnel (`~/.claude/skills`) avant un skill de projet du même nom, donc le préfixe empêche tes propres skills globaux de masquer ceux du brain. Un brain plus ancien reçoit les nouveaux noms via `/brain-update`.
 
 ## Sauvegarde automatique et dream
 
@@ -202,6 +204,7 @@ Les hooks de `.claude/settings.json` et `.codex/hooks.json` lancent `.agents/ski
 - **`/brain-done` automatique** : une conversation d'au moins 2 messages, silencieuse depuis 20 minutes sans `/brain-done`, est enregistrée par un agent en arrière-plan. Il ne pose aucune question et modifie seulement les fichiers ; le script ne commit que les fichiers qu'il a changés, donc tes propres modifications non enregistrées restent hors du commit.
 - **Dream** : au plus une fois par jour, après au moins 5 sauvegardes, un agent en arrière-plan range le brain dans une copie séparée. Le script vérifie le résultat et l'applique en un seul commit.
 - Un échec est retenté (3 tentatives au total) ; quand un agent atteint sa limite d'usage, l'autre prend le relais.
+- `status` affiche chaque passage avec ses tours, sa durée et son coût. Quand un agent en arrière-plan trouve le brain cassé, il s'arrête et laisse une note `.problem` d'une ligne, que `status` liste.
 
 ```bash
 node .agents/skills/brain-done/scripts/auto-done.mjs status       # ce qu'il a fait et fait en ce moment

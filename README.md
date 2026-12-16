@@ -114,7 +114,7 @@ The same steps as the [quick start](#quick-start), by hand.
    - fills the `## Me` section of `AGENTS.md` and the list of areas;
    - creates one folder per area and per project in progress, with the task you most want off your plate at the top of a roadmap;
    - writes how agents should talk to you and how much they do alone in the brain (`## Brain rules` of `AGENTS.md`); `/brain-done` adds the rules you give it later;
-   - sets up your global rules in `~/.agents/AGENTS.md`, linked for Codex (`~/.codex/AGENTS.md`) and imported by Claude Code (`~/.claude/CLAUDE.md`);
+   - writes the brain's path (`## Brain`) in your global rules `~/.agents/AGENTS.md`, linked for Codex (`~/.codex/AGENTS.md`) and imported by Claude Code (`~/.claude/CLAUDE.md`); it writes nothing else there: the rest of that file stays yours;
    - turns this repository into a read-only `template` remote (pushing to it is disabled) and removes these READMEs and the license;
    - checks Node.js and Python 3, and offers to install what is missing;
    - commits, and offers to create a **private** GitHub copy;
@@ -122,7 +122,7 @@ The same steps as the [quick start](#quick-start), by hand.
 
 3. Codex only: trust the project hooks once with `/hooks`, so the automatic save runs.
 
-**On another computer:** clone your private brain (`gh repo clone brain ~/brain`), open your agent in it and say "set up my brain on this computer" (or `/brain-init`): no interview, it reinstalls the global rules, tools and GitHub sign-in.
+**On another computer:** clone your private brain (`gh repo clone brain ~/brain`), open your agent in it and say "set up my brain on this computer" (or `/brain-init`): no interview, it records the brain in the global rules and reinstalls the tools and the GitHub sign-in (your rules come with the brain).
 
 ## Daily use
 
@@ -134,7 +134,7 @@ The same steps as the [quick start](#quick-start), by hand.
 | `/brain-done` or "we're done" | Saves the session into the right projects and commits |
 | `/brain-cleanup` | Monthly audit: archive, merge, fix, update from the template |
 | `/brain-update` or "update my brain" | Brings in the template's new skills and rules, keeping your changes |
-| "set up my brain on this computer" | After cloning your private brain on a new computer: reinstalls the global rules, tools and GitHub sign-in, no interview |
+| "set up my brain on this computer" | After cloning your private brain on a new computer: records the brain in the global rules, reinstalls the tools and the GitHub sign-in, no interview |
 | "update my profile" | Asks only about what changed in your situation or preferences |
 | "archive X" | Folds the outcome into `About.md` and moves the project to `archives/` |
 
@@ -186,14 +186,16 @@ General tools that help in the brain:
 |---|---|
 | `brain-skill-manager` | Install, create, fix or remove a skill |
 | `brain-connect-tool` | Connect a tool (Notion, Stripe...) to every agent through a CLI |
-| `brain-grill-me` | Batches of questions to sharpen a plan before building |
-| `brain-brainstorm` | Deep research on a topic with parallel agents |
+| `brain-grill-me` | Rounds of questions, each with a recommended answer, to sharpen a plan before building; ends on a brief you confirm |
+| `brain-brainstorm` | Deep research with parallel agents and a skeptical second pass, ending on a recommendation with its confidence and the best counter-argument |
 | `brain-show-me` | Explains with the smallest diagram or HTML page |
 | `/brain-think` | Read-only answer: no edits, no next steps |
 | `brain-setup-node` | Installs Node.js, needed by the automatic save |
 | `brain-setup-github` | Installs Git and the GitHub CLI and signs you in, for a private copy |
 
 Skills live in `.agents/skills/` (Codex reads them there); `.claude/skills` is a link to the same folder for Claude Code.
+
+Every skill is named `brain-<name>`: Claude Code loads a skill of your home folder (`~/.claude/skills`) before a project skill with the same name, so the prefix keeps your own global skills from hiding the brain's. An older brain gets the new names through `/brain-update`.
 
 ## Automatic save and dream
 
@@ -202,6 +204,7 @@ The hooks in `.claude/settings.json` and `.codex/hooks.json` start `.agents/skil
 - **Automatic `/brain-done`**: a conversation of at least 2 messages, quiet for 20 minutes without `/brain-done`, is saved by a background agent. It asks nothing and only edits files; the script commits only the files it changed, so your own unsaved edits stay out.
 - **Dream**: at most once a day, after at least 5 saves, a background agent tidies the brain in a separate copy. The script checks the result and applies it as one commit.
 - Failed runs are retried (up to 3 attempts); when one agent hits its usage limit, the other one takes over.
+- `status` shows each run with its turns, time and cost. When a background agent finds the brain broken, it stops and leaves a one-line `.problem` note, which `status` lists.
 
 ```bash
 node .agents/skills/brain-done/scripts/auto-done.mjs status       # what it did and is doing
