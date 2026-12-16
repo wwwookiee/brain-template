@@ -30,7 +30,7 @@ import os from "node:os";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { BACKGROUND_MARK, findTranscripts, readConversation } from "./transcripts.mjs";
-import { closeCopy, closeDream, git, lastDream, openCopy, undoDream, writeDreamNotes } from "./dream.mjs";
+import { checkDream, closeCopy, closeDream, git, lastDream, openCopy, undoDream, writeDreamNotes } from "./dream.mjs";
 
 const IDLE_MINUTES = 20;
 const MIN_PROMPTS = 2;
@@ -400,6 +400,17 @@ function endSave(brain, dir, id, own, before, worked, result) {
   git(brain, ["--literal-pathspecs", "add", "-A", "--", ...mine]);
   git(brain, ["--literal-pathspecs", "commit", "-q", "-m", message, "--", ...mine]);
   result.commit = git(brain, ["rev-parse", "--short", "HEAD"]);
+  // The same checks as a dream: a save that deletes a file, writes outside projects/, notes/
+  // and AGENTS.md, or empties a file is taken back out of git. Its edits stay in the files,
+  // uncommitted, so the user decides; the next runs treat them as the user's own.
+  const problems = checkDream(brain, "HEAD~1");
+  if (problems.length) {
+    git(brain, ["reset", "-q", "--soft", "HEAD~1"]);
+    git(brain, ["--literal-pathspecs", "reset", "-q", "--", ...mine]);
+    delete result.commit;
+    result.note = `not saved, left uncommitted: ${problems.join("; ")}`;
+    return;
+  }
   push(brain);
 }
 
